@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-maps-standalone
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamimapsstandalone.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-maps-standalone")
+  (:iri-base "https://itonami.cloud/ns/itonami-maps-standalone#")
+
+  (class :itonami-maps-standalone/CollectionJob
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/jobName :itonami-maps-standalone/status :itonami-maps-standalone/startedAt :itonami-maps-standalone/completedAt :itonami-maps-standalone/retryCount :itonami-maps-standalone/isArchived])
+    (:invariant "A CollectionJob must transition through pending -> running -> completed|failed; no direct skip from pending to completed is permitted.")
+    (:meaning "governs"))
+
+  (class :itonami-maps-standalone/GeoFeature
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/featureType :itonami-maps-standalone/displayName :itonami-maps-standalone/latitude :itonami-maps-standalone/longitude :itonami-maps-standalone/elevationMeters :itonami-maps-standalone/sourceUri])
+    (:invariant "Every GeoFeature must have latitude in [-90, 90] and longitude in [-180, 180]; features without valid coordinates are rejected at registrati")
+    (:meaning "invariant"))
+
+  (class :itonami-maps-standalone/SatelliteScene
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/sceneId :itonami-maps-standalone/captureTimestamp :itonami-maps-standalone/resolutionMpp :itonami-maps-standalone/cloudCoverPercent :itonami-maps-standalone/isUsable])
+    (:invariant "A MeshArtifact must be traceable to at least one validated SatelliteScene; orphan meshes without scene provenance are flagged for review.")
+    (:meaning "governs"))
+
+  (class :itonami-maps-standalone/MeshArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/meshFormat :itonami-maps-standalone/vertexCount :itonami-maps-standalone/triangleCount :itonami-maps-standalone/boundingBoxDiagonal :itonami-maps-standalone/generatedAt])
+    (:invariant "A RegionDefinition with tier 'core' must not contain more than 1000 active GeoFeatures; exceeding this triggers a SensorAlert.")
+    (:meaning "invariant"))
+
+  (class :itonami-maps-standalone/RegionDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/regionCode :itonami-maps-standalone/regionName :itonami-maps-standalone/tier :itonami-maps-standalone/isActive :itonami-maps-standalone/registeredAt])
+    (:invariant "A SensorAlert with severity 'critical' must be acknowledged within 24 hours or it escalates to a new alert with increased priority.")
+    (:meaning "governs"))
+
+  (class :itonami-maps-standalone/SensorAlert
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-maps-standalone/DomainGovernedArtifact])
+    (:primary-key :itonami-maps-standalone/entityId)
+    (:required [:itonami-maps-standalone/entityId :itonami-maps-standalone/alertSeverity :itonami-maps-standalone/alertMessage :itonami-maps-standalone/triggeredAt :itonami-maps-standalone/acknowledgedAt :itonami-maps-standalone/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An alert triggered by device sensors or vision results indicating anomalies in map data or coverage."))
+
+  (relation :itonami-maps-standalone/jobProducesFeatures
+    (:from :itonami-maps-standalone/CollectionJob)
+    (:to :itonami-maps-standalone/GeoFeature)
+    (:foreign-key :itonami-maps-standalone/entityId))
+
+  (relation :itonami-maps-standalone/featureBelongsToRegion
+    (:from :itonami-maps-standalone/GeoFeature)
+    (:to :itonami-maps-standalone/RegionDefinition)
+    (:foreign-key :itonami-maps-standalone/entityId))
+
+  (relation :itonami-maps-standalone/sceneFeedsMesh
+    (:from :itonami-maps-standalone/SatelliteScene)
+    (:to :itonami-maps-standalone/MeshArtifact)
+    (:foreign-key :itonami-maps-standalone/entityId))
+
+  (relation :itonami-maps-standalone/alertTargetsFeature
+    (:from :itonami-maps-standalone/SensorAlert)
+    (:to :itonami-maps-standalone/GeoFeature)
+    (:foreign-key :itonami-maps-standalone/entityId))
+
+  (relation :itonami-maps-standalone/regionContainsScene
+    (:from :itonami-maps-standalone/RegionDefinition)
+    (:to :itonami-maps-standalone/SatelliteScene)
+    (:foreign-key :itonami-maps-standalone/entityId))
+
+  (action :itonami-maps-standalone/start-collection-job
+    (:target :itonami-maps-standalone/CollectionJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new collection job for a specified region and source, transitioning status to running."))
+
+  (action :itonami-maps-standalone/register-geo-feature
+    (:target :itonami-maps-standalone/GeoFeature)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new geographic feature record with coordinates and source metadata into the ontology."))
+
+  (action :itonami-maps-standalone/validate-satellite-scene
+    (:target :itonami-maps-standalone/SatelliteScene)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds."))
+
+  (action :itonami-maps-standalone/generate-mesh-artifact
+    (:target :itonami-maps-standalone/MeshArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers 3D mesh generation from validated satellite scenes and associated geo features."))
+
+  (action :itonami-maps-standalone/acknowledge-sensor-alert
+    (:target :itonami-maps-standalone/SensorAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a sensor alert as acknowledged and records the acknowledgment timestamp."))
+
+  (action :itonami-maps-standalone/deactivate-region
+    (:target :itonami-maps-standalone/RegionDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a region definition to inactive, preventing new collection jobs from targeting it."))
+
+)
