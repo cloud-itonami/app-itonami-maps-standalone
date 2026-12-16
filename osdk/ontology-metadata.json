@@ -2,7 +2,7 @@
   "actionTypes": {
     "acknowledge-sensor-alert": {
       "apiName": "acknowledge-sensor-alert",
-      "description": "Marks a sensor alert as acknowledged and records the acknowledgment timestamp.",
+      "description": "Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.",
       "displayName": "Acknowledge Sensor Alert",
       "operations": [
         {
@@ -20,22 +20,22 @@
           "required": false,
           "typeClasses": []
         },
-        "alertMessage": {
+        "alertType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlertMessage",
+          "displayName": "AlertType",
           "required": true,
           "typeClasses": []
         },
-        "alertSeverity": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlertSeverity",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +44,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
           "required": true,
           "typeClasses": []
         },
@@ -127,21 +136,39 @@
             }
           }
         },
-        "isResolved": {
+        "isAcknowledged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "IsAcknowledged",
           "required": false,
           "typeClasses": []
         },
-        "triggeredAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TriggeredAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "deactivate-region": {
       "apiName": "deactivate-region",
-      "description": "Sets a region definition to inactive, preventing new collection jobs from targeting it.",
+      "description": "Deactivates a region definition, halting further collection jobs and recording the deactivation timestamp.",
       "displayName": "Deactivate Region",
       "operations": [
         {
@@ -178,6 +205,33 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "areaSquareKm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AreaSquareKm",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -185,6 +239,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deactivatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeactivatedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -273,16 +336,16 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "regionCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "regionName": {
@@ -294,22 +357,13 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "tier": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Tier",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "generate-mesh-artifact": {
       "apiName": "generate-mesh-artifact",
-      "description": "Triggers 3D mesh generation from validated satellite scenes and associated geo features.",
+      "description": "Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.",
       "displayName": "Generate Mesh Artifact",
       "operations": [
         {
@@ -345,12 +399,30 @@
         }
       ],
       "parameters": {
-        "boundingBoxDiagonal": {
+        "artifactName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "boundingVolumeDiagonal": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "BoundingBoxDiagonal",
+          "displayName": "BoundingVolumeDiagonal",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -408,6 +480,15 @@
             }
           }
         },
+        "faceCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FaceCount",
+          "required": true,
+          "typeClasses": []
+        },
         "generatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,22 +533,22 @@
             }
           }
         },
-        "meshFormat": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshFormat",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "triangleCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TriangleCount",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +584,7 @@
     },
     "register-geo-feature": {
       "apiName": "register-geo-feature",
-      "description": "Registers a new geographic feature record with coordinates and source metadata into the ontology.",
+      "description": "Registers a new geographic feature with coordinates and classification within a defined region.",
       "displayName": "Register Geo Feature",
       "operations": [
         {
@@ -512,21 +593,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -584,13 +665,22 @@
             }
           }
         },
+        "featureName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FeatureName",
+          "required": true,
+          "typeClasses": []
+        },
         "featureType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "FeatureType",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -643,15 +733,33 @@
           },
           "description": "",
           "displayName": "Longitude",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "sourceUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceUri",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +787,7 @@
     },
     "start-collection-job": {
       "apiName": "start-collection-job",
-      "description": "Initiates a new collection job for a specified region and source, transitioning status to running.",
+      "description": "Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.",
       "displayName": "Start Collection Job",
       "operations": [
         {
@@ -688,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,15 +903,6 @@
             }
           }
         },
-        "isArchived": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsArchived",
-          "required": false,
-          "typeClasses": []
-        },
         "jobName": {
           "dataType": {
             "type": "string"
@@ -804,12 +912,30 @@
           "required": true,
           "typeClasses": []
         },
-        "retryCount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RetryCount",
+          "displayName": "Priority",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -819,7 +945,7 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -855,7 +981,7 @@
     },
     "validate-satellite-scene": {
       "apiName": "validate-satellite-scene",
-      "description": "Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.",
+      "description": "Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.",
       "displayName": "Validate Satellite Scene",
       "operations": [
         {
@@ -864,6 +990,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "captureTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -879,7 +1014,7 @@
           },
           "description": "",
           "displayName": "CloudCoverPercent",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -971,22 +1106,40 @@
             }
           }
         },
-        "isUsable": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsUsable",
+          "displayName": "IsValidated",
           "required": false,
           "typeClasses": []
         },
-        "resolutionMpp": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionMeters": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ResolutionMpp",
-          "required": true,
+          "displayName": "ResolutionMeters",
+          "required": false,
           "typeClasses": []
         },
         "sceneId": {
@@ -1007,6 +1160,15 @@
           "required": false,
           "typeClasses": []
         },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "validationDigest": {
           "dataType": {
             "type": "string"
@@ -1023,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-maps-standalone under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CollectionJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,11 +1296,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedFeatures",
+          "apiName": "regionDefinition",
           "cardinality": "MANY",
-          "displayName": "producedFeatures",
-          "linkTypeRid": "ri.CollectionJob.job-produces-features.GeoFeature",
-          "objectTypeApiName": "GeoFeature",
+          "displayName": "regionDefinition",
+          "linkTypeRid": "ri.CollectionJob.collection-job-covers-region.RegionDefinition",
+          "objectTypeApiName": "RegionDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "meshArtifact",
+          "cardinality": "MANY",
+          "displayName": "meshArtifact",
+          "linkTypeRid": "ri.CollectionJob.collection-job-produces-mesh.MeshArtifact",
+          "objectTypeApiName": "MeshArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "satelliteScenes",
+          "cardinality": "ONE",
+          "displayName": "satelliteScenes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SatelliteScene.satellite-scene-feeds-collection.CollectionJob",
+          "objectTypeApiName": "SatelliteScene",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-maps-standalone-to-repository-anchor.CollectionJob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-maps-standalone-to-canonical-parent.CollectionJob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1154,7 +1343,7 @@
         "aliases": [],
         "apiName": "CollectionJob",
         "datasources": [],
-        "description": "A scheduled or ad-hoc job that orchestrates POI and feature collection from external sources such as OSM or Wikidata.",
+        "description": "A scheduled or ad-hoc geospatial data collection job that orchestrates ingestion from multiple sources.",
         "displayName": "Collection Job",
         "icon": {
           "color": "#2D72D2",
@@ -1164,6 +1353,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollectionJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1236,18 +1437,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsArchived",
-            "rid": "ri.CollectionJob.isArchived",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "jobName": {
             "dataType": {
               "type": "string"
@@ -1260,12 +1449,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollectionJob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "priority": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.CollectionJob.retryCount",
+            "displayName": "Priority",
+            "rid": "ri.CollectionJob.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollectionJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1330,7 +1543,7 @@
     "GeoFeature": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1339,29 +1552,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingJob",
+          "apiName": "regions",
           "cardinality": "ONE",
-          "displayName": "producingJob",
+          "displayName": "regions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CollectionJob.job-produces-features.GeoFeature",
-          "objectTypeApiName": "CollectionJob",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "regionFeatures",
-          "cardinality": "MANY",
-          "displayName": "regionFeatures",
-          "linkTypeRid": "ri.GeoFeature.feature-belongs-to-region.RegionDefinition",
+          "linkTypeRid": "ri.RegionDefinition.region-contains-geo-feature.GeoFeature",
           "objectTypeApiName": "RegionDefinition",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "relatedAlerts",
-          "cardinality": "ONE",
-          "displayName": "relatedAlerts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SensorAlert.alert-targets-feature.GeoFeature",
-          "objectTypeApiName": "SensorAlert",
           "status": "ACTIVE"
         }
       ],
@@ -1369,7 +1565,7 @@
         "aliases": [],
         "apiName": "GeoFeature",
         "datasources": [],
-        "description": "A geographic feature record such as a point of interest, natural zone, or vertical zone extracted from map data sources.",
+        "description": "A registered geographic feature or point-of-interest tracked within the maps ontology.",
         "displayName": "Geo Feature",
         "icon": {
           "color": "#2D72D2",
@@ -1379,24 +1575,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.GeoFeature.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeoFeature.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DisplayName",
-            "rid": "ri.GeoFeature.displayName",
+            "displayName": "CreatedAt",
+            "rid": "ri.GeoFeature.createdAt",
             "status": {
               "type": "active"
             },
@@ -1451,6 +1647,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "featureName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FeatureName",
+            "rid": "ri.GeoFeature.featureName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "featureType": {
             "dataType": {
               "type": "string"
@@ -1499,12 +1707,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceUri": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceUri",
-            "rid": "ri.GeoFeature.sourceUri",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeoFeature.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.GeoFeature.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeoFeature.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1545,7 +1777,7 @@
     "MeshArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1554,12 +1786,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceScene",
+          "apiName": "collectionJobs",
           "cardinality": "ONE",
-          "displayName": "sourceScene",
+          "displayName": "collectionJobs",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SatelliteScene.scene-feeds-mesh.MeshArtifact",
-          "objectTypeApiName": "SatelliteScene",
+          "linkTypeRid": "ri.CollectionJob.collection-job-produces-mesh.MeshArtifact",
+          "objectTypeApiName": "CollectionJob",
           "status": "ACTIVE"
         }
       ],
@@ -1567,7 +1799,7 @@
         "aliases": [],
         "apiName": "MeshArtifact",
         "datasources": [],
-        "description": "A generated 3D mesh artifact produced from satellite scenes and geo features for maps3d rendering.",
+        "description": "A generated 3D mesh artifact produced from geospatial data for rendering and analysis.",
         "displayName": "Mesh Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1577,12 +1809,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundingBoxDiagonal": {
+          "artifactName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactName",
+            "rid": "ri.MeshArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "boundingVolumeDiagonal": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "BoundingBoxDiagonal",
-            "rid": "ri.MeshArtifact.boundingBoxDiagonal",
+            "displayName": "BoundingVolumeDiagonal",
+            "rid": "ri.MeshArtifact.boundingVolumeDiagonal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1637,6 +1893,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "faceCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FaceCount",
+            "rid": "ri.MeshArtifact.faceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "generatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1661,24 +1929,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshFormat": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshFormat",
-            "rid": "ri.MeshArtifact.meshFormat",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triangleCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TriangleCount",
-            "rid": "ri.MeshArtifact.triangleCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1731,7 +1999,7 @@
     "RegionDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1740,20 +2008,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "featureRegions",
+          "apiName": "collectionJobs",
           "cardinality": "ONE",
-          "displayName": "featureRegions",
+          "displayName": "collectionJobs",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GeoFeature.feature-belongs-to-region.RegionDefinition",
+          "linkTypeRid": "ri.CollectionJob.collection-job-covers-region.RegionDefinition",
+          "objectTypeApiName": "CollectionJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "geoFeature",
+          "cardinality": "MANY",
+          "displayName": "geoFeature",
+          "linkTypeRid": "ri.RegionDefinition.region-contains-geo-feature.GeoFeature",
           "objectTypeApiName": "GeoFeature",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sceneRecords",
-          "cardinality": "MANY",
-          "displayName": "sceneRecords",
-          "linkTypeRid": "ri.RegionDefinition.region-contains-scene.SatelliteScene",
-          "objectTypeApiName": "SatelliteScene",
+          "apiName": "sensorAlerts",
+          "cardinality": "ONE",
+          "displayName": "sensorAlerts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SensorAlert.sensor-alert-monitors-region.RegionDefinition",
+          "objectTypeApiName": "SensorAlert",
           "status": "ACTIVE"
         }
       ],
@@ -1761,7 +2038,7 @@
         "aliases": [],
         "apiName": "RegionDefinition",
         "datasources": [],
-        "description": "A named geographic region used to scope collection jobs, coverage cycles, and layer coordination.",
+        "description": "A defined geographic region used to scope collection jobs, mesh generation, and feature registration.",
         "displayName": "Region Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1771,12 +2048,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.RegionDefinition.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "areaSquareKm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AreaSquareKm",
+            "rid": "ri.RegionDefinition.areaSquareKm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegionDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.RegionDefinition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deactivatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeactivatedAt",
+            "rid": "ri.RegionDefinition.deactivatedAt",
             "status": {
               "type": "active"
             },
@@ -1843,12 +2168,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.RegionDefinition.regionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegionDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1867,24 +2192,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegisteredAt",
-            "rid": "ri.RegionDefinition.registeredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tier": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Tier",
-            "rid": "ri.RegionDefinition.tier",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegionDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1925,7 +2238,7 @@
     "SatelliteScene": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1934,20 +2247,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "derivedMeshes",
+          "apiName": "collectionJob",
           "cardinality": "MANY",
-          "displayName": "derivedMeshes",
-          "linkTypeRid": "ri.SatelliteScene.scene-feeds-mesh.MeshArtifact",
-          "objectTypeApiName": "MeshArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "containingRegion",
-          "cardinality": "ONE",
-          "displayName": "containingRegion",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegionDefinition.region-contains-scene.SatelliteScene",
-          "objectTypeApiName": "RegionDefinition",
+          "displayName": "collectionJob",
+          "linkTypeRid": "ri.SatelliteScene.satellite-scene-feeds-collection.CollectionJob",
+          "objectTypeApiName": "CollectionJob",
           "status": "ACTIVE"
         }
       ],
@@ -1955,7 +2259,7 @@
         "aliases": [],
         "apiName": "SatelliteScene",
         "datasources": [],
-        "description": "A captured satellite imagery scene used as input for mesh generation and 3D map rendering.",
+        "description": "An ingested satellite imagery scene requiring validation before downstream processing.",
         "displayName": "Satellite Scene",
         "icon": {
           "color": "#2D72D2",
@@ -1965,6 +2269,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SatelliteScene.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "captureTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -2049,24 +2365,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUsable": {
+          "isValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUsable",
-            "rid": "ri.SatelliteScene.isUsable",
+            "displayName": "IsValidated",
+            "rid": "ri.SatelliteScene.isValidated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionMpp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SatelliteScene.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SatelliteScene.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ResolutionMpp",
-            "rid": "ri.SatelliteScene.resolutionMpp",
+            "displayName": "ResolutionMeters",
+            "rid": "ri.SatelliteScene.resolutionMeters",
             "status": {
               "type": "active"
             },
@@ -2097,6 +2437,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.SatelliteScene.validatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -2119,7 +2471,7 @@
     "SensorAlert": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2128,11 +2480,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedFeatures",
+          "apiName": "regionDefinition",
           "cardinality": "MANY",
-          "displayName": "targetedFeatures",
-          "linkTypeRid": "ri.SensorAlert.alert-targets-feature.GeoFeature",
-          "objectTypeApiName": "GeoFeature",
+          "displayName": "regionDefinition",
+          "linkTypeRid": "ri.SensorAlert.sensor-alert-monitors-region.RegionDefinition",
+          "objectTypeApiName": "RegionDefinition",
           "status": "ACTIVE"
         }
       ],
@@ -2140,7 +2492,7 @@
         "aliases": [],
         "apiName": "SensorAlert",
         "datasources": [],
-        "description": "An alert triggered by device sensors or vision results indicating anomalies in map data or coverage.",
+        "description": "An alert raised by field sensors indicating anomalies or events requiring operator acknowledgment.",
         "displayName": "Sensor Alert",
         "icon": {
           "color": "#2D72D2",
@@ -2162,24 +2514,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "alertMessage": {
+          "alertType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlertMessage",
-            "rid": "ri.SensorAlert.alertMessage",
+            "displayName": "AlertType",
+            "rid": "ri.SensorAlert.alertType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "alertSeverity": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlertSeverity",
-            "rid": "ri.SensorAlert.alertSeverity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SensorAlert.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2192,6 +2544,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SensorAlert.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectedAt",
+            "rid": "ri.SensorAlert.detectedAt",
             "status": {
               "type": "active"
             },
@@ -2246,24 +2610,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "isAcknowledged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.SensorAlert.isResolved",
+            "displayName": "IsAcknowledged",
+            "rid": "ri.SensorAlert.isAcknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggeredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "TriggeredAt",
-            "rid": "ri.SensorAlert.triggeredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SensorAlert.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SensorAlert.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Severity",
+            "rid": "ri.SensorAlert.severity",
             "status": {
               "type": "active"
             },
@@ -2300,54 +2688,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiMapsStandaloneGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiMapsStandaloneGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-maps-standalone-to-repository-anchor.CollectionJob",
+          "objectTypeApiName": "CollectionJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiMapsStandaloneDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiMapsStandaloneDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-maps-standalone-to-canonical-parent.CollectionJob",
+          "objectTypeApiName": "CollectionJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMapsStandalone",
-    "description": "Domain ontology for the standalone maps actor covering POI collection, geographic zoning, satellite scene ingestion, and 3D mesh pipeline orchestration.",
+    "description": "Geospatial collection, mesh generation, and satellite scene governance ontology for the standalone Itonami Maps actor system.",
     "displayName": "Itonami Maps Standalone Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-maps-standalone-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

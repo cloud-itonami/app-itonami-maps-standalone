@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-maps-standalone-v1",
   "ontologyApiName": "cloudItonamiAppItonamiMapsStandalone",
-  "ontologySha256": "af870a5ea30b230b31a86b289a5660eb197964e88aad8571d8a07869ce68b3b9",
-  "ontologyMetadataSha256": "4c8d1288024db55aa60f7271d25cefccf887b55bffa5012b9428d6f34f1e2ecf",
-  "sdkTreeSha256": "453fe303dd5c29195c0c9a5ad745b75cffb20ebfe20d256c4d82e8a1bfb2e663",
-  "fileCount": 20,
+  "ontologySha256": "2b35952a5092b22cf3fe5ea4728d9c5e00c673e164293f4d56f15dcd7ab0be0c",
+  "ontologyMetadataSha256": "84351bd0c1017c48fca31968acaa4d11b96511d9ab9a622a50df4b8a8612aba9",
+  "sdkTreeSha256": "9903707874f4717de84c7e29059467a8926c17ef0353e6c8b2ae8ed027dbf10d",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "59c180ce5c65c34ddc1688e5de2e7eaa7be342ad9900bdd5d2c31c49adf4fb71"
+      "sha256": "df4d38a8ce321ec6b48c8df31b30566a9dd5241cdcaa0bb62a34deb2b693ec6e"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/acknowledgeSensorAlert.ts",
-      "sha256": "3782a07294c9278ae1337af0626a9175b6e3b297ecd05dc4e297ab229a758149"
+      "sha256": "928c7a434dfe0111a401896bc82dc8f9b18ac6f257b6300be29a37f03373287b"
     },
     {
       "path": "sdk/ontology/actions/deactivateRegion.ts",
-      "sha256": "33999aca5da03ddc0e7a229ef05fdd68de6bf8c3958fc052317816c80f683810"
+      "sha256": "8319212f762fd647bd6feef4b6354cea6faf368e915de61108f6e7a6b779be53"
     },
     {
       "path": "sdk/ontology/actions/generateMeshArtifact.ts",
-      "sha256": "dd20946af9ba562bc4bdf90e000b6c7fbb747c305ebcb210a7141d5e315808e5"
+      "sha256": "9dae405e69d4498a3ca672a5542af206e08bf656d21d697149d81984ff959aca"
     },
     {
       "path": "sdk/ontology/actions/registerGeoFeature.ts",
-      "sha256": "7e3d5ed1cd0d0e6fe043403285372c1cf8971921744e7f06c6dc4d4c14121e9c"
+      "sha256": "9c8f96bccbc470b791dafdf46e2f0b67ad3d0e154670a5d2c99bc24b1d65829d"
     },
     {
       "path": "sdk/ontology/actions/startCollectionJob.ts",
-      "sha256": "8cf0b53dbb58adfd3efa60d47dbc32704add4feac4680ecee0b5b82e7161325a"
+      "sha256": "f9fbab43070c636850164f720437dfc8d4cca66e3c2f2ddaa157b479a14bb4c3"
     },
     {
       "path": "sdk/ontology/actions/validateSatelliteScene.ts",
-      "sha256": "84db16ba323d8620fdb680e483b67e2f75ecbf4da3088cec9e08021b5872b30a"
+      "sha256": "b41ba8970ae0c0a1d3700527a4687cf903cdedd1e748d649f092440dd04c2959"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c66c47cb52ef38feceed842990ed35705780adb99e3d3e569d6d645570063d00"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "869419e2fe676aa04c018500713bfae47737d0f5609e412111becf2982baa4c8"
+      "sha256": "cfc6be76ba27f12e016f5c1a0c8e7da21e5029c9c694197b6a5af42db96feefc"
     },
     {
       "path": "sdk/ontology/objects/CollectionJob.ts",
-      "sha256": "2073209b39a9112e17b560f8afa8a7465875672a23caa88d756a89ea834831d6"
+      "sha256": "40fe83dcae8155dfdef873097eab06dd47333227fc58d7f6e35b2ed5a556fd50"
     },
     {
       "path": "sdk/ontology/objects/GeoFeature.ts",
-      "sha256": "36861d79f0ee4c210c62233f6d4f30128a6823e3b181786150e21b4eaa7029e6"
+      "sha256": "ae4b76e24f7bad86114e640ee5dc7ffe29f4bd2b06aa451308cbf2a78070790d"
     },
     {
       "path": "sdk/ontology/objects/MeshArtifact.ts",
-      "sha256": "96f8f223da37e37877c405888586462f08f48ffa2b3c91d1533f26cddbb33dca"
+      "sha256": "c2660cc6b46e8ede5de4d78e4e79248aa60b6376c211178b672501c9ae6870e9"
     },
     {
       "path": "sdk/ontology/objects/RegionDefinition.ts",
-      "sha256": "422f07d7fec361a78a2e86205058fa8b53d3698327a4a37f442124894633b594"
+      "sha256": "8a630c61f8a0aaa450170e6c5a1b8cd2c35fd516969d9232ac84c2fe46b3f1fe"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6573c9e7225d5ee8738ed1bb5d95a4b4f66540e5784354eceecd75a988797580"
     },
     {
       "path": "sdk/ontology/objects/SatelliteScene.ts",
-      "sha256": "76e50776e42e0bb7fe49df5e19d975f8c1f4340f5325051c90f9730396e3b17b"
+      "sha256": "da0c1a2758bbf622de7acf04497798034941ea2000148458a78e8e7592705c68"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a1fb06c60e5e484304143d21a1ee7eb143e976c0e894337343afb4be91870b4c"
     },
     {
       "path": "sdk/ontology/objects/SensorAlert.ts",
-      "sha256": "122d389781e908d48b22474d46f830e9188e1365049b83ee7790f07f5b446794"
+      "sha256": "d7b36e08b3878d5977519b2fdf24283cb958b4397a62d1665a63da69a59a2096"
     },
     {
       "path": "sdk/ontology/queries.ts",

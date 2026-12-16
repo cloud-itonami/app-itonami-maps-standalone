@@ -1,7 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GeoFeature } from './GeoFeature.js';
+import type { RegionDefinition } from './RegionDefinition.js';
+import type { MeshArtifact } from './MeshArtifact.js';
+import type { SatelliteScene } from './SatelliteScene.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +21,37 @@ import type {
 
 export namespace CollectionJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
     | 'jobName'
-    | 'retryCount'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedFeatures: GeoFeature.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly meshArtifact: MeshArtifact.ObjectSet;
+    readonly regionDefinition: RegionDefinition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly satelliteScenes: $SingleLinkAccessor<SatelliteScene>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +91,27 @@ export namespace CollectionJob {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
-     */
-    readonly isArchived: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'JobName'
      */
     readonly jobName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Priority'
+     */
+    readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +166,7 @@ export interface CollectionJob extends $ObjectTypeDefinition {
     strictProps: CollectionJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CollectionJob';
-    description: 'A scheduled or ad-hoc job that orchestrates POI and feature collection from external sources such as OSM or Wikidata.';
+    description: 'A scheduled or ad-hoc geospatial data collection job that orchestrates ingestion from multiple sources.';
     displayName: 'Collection Job';
     icon: {
       type: 'blueprint';
@@ -153,18 +175,28 @@ export interface CollectionJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedFeatures: $ObjectMetadata.Link<GeoFeature, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      meshArtifact: $ObjectMetadata.Link<MeshArtifact, true>;
+      regionDefinition: $ObjectMetadata.Link<RegionDefinition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      satelliteScenes: $ObjectMetadata.Link<SatelliteScene, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +236,27 @@ export interface CollectionJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
-       */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'JobName'
        */
       jobName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'OntologyVerificationState'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Priority'
+       */
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CollectionJob } from './CollectionJob.js';
 import type { GeoFeature } from './GeoFeature.js';
-import type { SatelliteScene } from './SatelliteScene.js';
+import type { SensorAlert } from './SensorAlert.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +19,59 @@ import type {
 
 export namespace RegionDefinition {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'areaSquareKm'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deactivatedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'regionCode'
+    | 'ontologyVerificationState'
     | 'regionName'
-    | 'registeredAt'
-    | 'tier'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly featureRegions: $SingleLinkAccessor<GeoFeature>;
-    readonly sceneRecords: SatelliteScene.ObjectSet;
+    readonly collectionJobs: $SingleLinkAccessor<CollectionJob>;
+    readonly geoFeature: GeoFeature.ObjectSet;
+    readonly sensorAlerts: $SingleLinkAccessor<SensorAlert>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AreaSquareKm'
+     */
+    readonly areaSquareKm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeactivatedAt'
+     */
+    readonly deactivatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +105,9 @@ export namespace RegionDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +117,9 @@ export namespace RegionDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Tier'
-     */
-    readonly tier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface RegionDefinition extends $ObjectTypeDefinition {
     strictProps: RegionDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegionDefinition';
-    description: 'A named geographic region used to scope collection jobs, coverage cycles, and layer coordination.';
+    description: 'A defined geographic region used to scope collection jobs, mesh generation, and feature registration.';
     displayName: 'Region Definition';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface RegionDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      featureRegions: $ObjectMetadata.Link<GeoFeature, false>;
-      sceneRecords: $ObjectMetadata.Link<SatelliteScene, true>;
+      collectionJobs: $ObjectMetadata.Link<CollectionJob, false>;
+      geoFeature: $ObjectMetadata.Link<GeoFeature, true>;
+      sensorAlerts: $ObjectMetadata.Link<SensorAlert, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +188,33 @@ export interface RegionDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AreaSquareKm'
+       */
+      areaSquareKm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeactivatedAt'
+       */
+      deactivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +248,9 @@ export interface RegionDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +260,9 @@ export interface RegionDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Tier'
-       */
-      tier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

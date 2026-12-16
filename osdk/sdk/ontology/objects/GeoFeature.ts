@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionJob } from './CollectionJob.js';
 import type { RegionDefinition } from './RegionDefinition.js';
-import type { SensorAlert } from './SensorAlert.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +17,40 @@ import type {
 
 export namespace GeoFeature {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'elevationMeters'
     | 'entityId'
     | 'executionMode'
+    | 'featureName'
     | 'featureType'
     | 'governanceStatus'
     | 'latitude'
     | 'longitude'
-    | 'sourceUri'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingJob: $SingleLinkAccessor<CollectionJob>;
-    readonly regionFeatures: RegionDefinition.ObjectSet;
-    readonly relatedAlerts: $SingleLinkAccessor<SensorAlert>;
+    readonly regions: $SingleLinkAccessor<RegionDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CreatedAt'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +78,12 @@ export namespace GeoFeature {
     /**
      *   property status: active
      *
+     *   display name: 'FeatureName'
+     */
+    readonly featureName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'FeatureType'
      */
     readonly featureType: $PropType['string'] | undefined;
@@ -103,9 +108,21 @@ export namespace GeoFeature {
     /**
      *   property status: active
      *
-     *   display name: 'SourceUri'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceUri: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +165,7 @@ export interface GeoFeature extends $ObjectTypeDefinition {
     strictProps: GeoFeature.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GeoFeature';
-    description: 'A geographic feature record such as a point of interest, natural zone, or vertical zone extracted from map data sources.';
+    description: 'A registered geographic feature or point-of-interest tracked within the maps ontology.';
     displayName: 'Geo Feature';
     icon: {
       type: 'blueprint';
@@ -157,15 +174,13 @@ export interface GeoFeature extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingJob: $ObjectMetadata.Link<CollectionJob, false>;
-      regionFeatures: $ObjectMetadata.Link<RegionDefinition, true>;
-      relatedAlerts: $ObjectMetadata.Link<SensorAlert, false>;
+      regions: $ObjectMetadata.Link<RegionDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +189,15 @@ export interface GeoFeature extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CreatedAt'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,6 +225,12 @@ export interface GeoFeature extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FeatureName'
+       */
+      featureName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'FeatureType'
        */
       featureType: $PropertyDef<'string', 'nullable', 'single'>;
@@ -234,9 +255,21 @@ export interface GeoFeature extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceUri'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceUri: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

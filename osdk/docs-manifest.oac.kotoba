@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-maps-standalone
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamimapsstandalone.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-maps-standalone")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 22737)
+    (:md/sha256 "8fe90952171dc99296653ce09ee2627d32e963a36add2e04a909a2ba5263e2be"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 732)
+    (:md/sha256 "0ae341a8f01060f854b27db018dde8312a22190e558ccc547b271022f3addcd1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/methods.md")
+    (:md/role :doc)
+    (:md/bytes 6903)
+    (:md/sha256 "5c203f2e26506464bfbe414ec97ab2e7441121c4eaa1cef58e685865bf9357e2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/wasm.md")
+    (:md/role :doc)
+    (:md/bytes 2142)
+    (:md/sha256 "5131313d144fdb62e83c9795b0899eba3f374a4cfa7acbf17489f1ad15266501"))
+
+)

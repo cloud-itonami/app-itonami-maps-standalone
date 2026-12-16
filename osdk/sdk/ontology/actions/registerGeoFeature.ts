@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerGeoFeature {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,10 +47,16 @@ export namespace registerGeoFeature {
       nullable: false;
       type: 'string';
     };
+    featureName: {
+      displayName: 'FeatureName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     featureType: {
       displayName: 'FeatureType';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -68,11 +74,23 @@ export namespace registerGeoFeature {
     longitude: {
       displayName: 'Longitude';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    sourceUri: {
-      displayName: 'SourceUri';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,12 +110,12 @@ export namespace registerGeoFeature {
   };
 
   /**
-   * Registers a new geographic feature record with coordinates and source metadata into the ontology.
+   * Registers a new geographic feature with coordinates and classification within a defined region.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +125,21 @@ export namespace registerGeoFeature {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly featureType: ActionParam.PrimitiveType<'string'>;
+    readonly featureName: ActionParam.PrimitiveType<'string'>;
+
+    readonly featureType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly latitude: ActionParam.PrimitiveType<'double'>;
 
-    readonly longitude?: ActionParam.PrimitiveType<'double'> | null;
+    readonly longitude: ActionParam.PrimitiveType<'double'>;
 
-    readonly sourceUri?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerGeoFeature {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new geographic feature record with coordinates and source metadata into the ontology.
+     * Registers a new geographic feature with coordinates and classification within a defined region.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerGeoFeature.Params,
@@ -140,30 +164,33 @@ export namespace registerGeoFeature {
 }
 
 /**
- * Registers a new geographic feature record with coordinates and source metadata into the ontology.
+ * Registers a new geographic feature with coordinates and classification within a defined region.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"double">} [elevationMeters]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} featureType
+ * @param {ActionParam.PrimitiveType<"string">} featureName
+ * @param {ActionParam.PrimitiveType<"string">} [featureType]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} latitude
- * @param {ActionParam.PrimitiveType<"double">} [longitude]
- * @param {ActionParam.PrimitiveType<"string">} [sourceUri]
+ * @param {ActionParam.PrimitiveType<"double">} longitude
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerGeoFeature extends ActionDefinition<registerGeoFeature.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerGeoFeature';
-    description: 'Registers a new geographic feature record with coordinates and source metadata into the ontology.';
+    description: 'Registers a new geographic feature with coordinates and classification within a defined region.';
     displayName: 'Register Geo Feature';
     modifiedEntities: {
       GeoFeature: {

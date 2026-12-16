@@ -17,20 +17,26 @@ export namespace acknowledgeSensorAlert {
       nullable: true;
       type: 'timestamp';
     };
-    alertMessage: {
-      displayName: 'AlertMessage';
+    alertType: {
+      displayName: 'AlertType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    alertSeverity: {
-      displayName: 'AlertSeverity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    detectedAt: {
+      displayName: 'DetectedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,17 +65,29 @@ export namespace acknowledgeSensorAlert {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    isAcknowledged: {
+      displayName: 'IsAcknowledged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    triggeredAt: {
-      displayName: 'TriggeredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severity: {
+      displayName: 'Severity';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,18 @@ export namespace acknowledgeSensorAlert {
   };
 
   /**
-   * Marks a sensor alert as acknowledged and records the acknowledgment timestamp.
+   * Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.
    */
   export interface Params {
     readonly acknowledgedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly alertMessage: ActionParam.PrimitiveType<'string'>;
+    readonly alertType: ActionParam.PrimitiveType<'string'>;
 
-    readonly alertSeverity: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace acknowledgeSensorAlert {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly triggeredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severity: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace acknowledgeSensorAlert {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a sensor alert as acknowledged and records the acknowledgment timestamp.
+     * Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acknowledgeSensorAlert.Params,
@@ -132,29 +156,32 @@ export namespace acknowledgeSensorAlert {
 }
 
 /**
- * Marks a sensor alert as acknowledged and records the acknowledgment timestamp.
+ * Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [acknowledgedAt]
- * @param {ActionParam.PrimitiveType<"string">} alertMessage
- * @param {ActionParam.PrimitiveType<"string">} alertSeverity
+ * @param {ActionParam.PrimitiveType<"string">} alertType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} triggeredAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acknowledgeSensorAlert extends ActionDefinition<acknowledgeSensorAlert.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acknowledgeSensorAlert';
-    description: 'Marks a sensor alert as acknowledged and records the acknowledgment timestamp.';
+    description: 'Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.';
     displayName: 'Acknowledge Sensor Alert';
     modifiedEntities: {
       SensorAlert: {

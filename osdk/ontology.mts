@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-maps-standalone under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objCollectionJob = defineObject({
   apiName: "CollectionJob",
   displayName: "Collection Job",
   pluralDisplayName: "Collection Jobs",
-  description: "A scheduled or ad-hoc job that orchestrates POI and feature collection from external sources such as OSM or Wikidata.",
+  description: "A scheduled or ad-hoc geospatial data collection job that orchestrates ingestion from multiple sources.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,16 @@ export const objCollectionJob = defineObject({
     entityId: str(),
     jobName: str(),
     status: str(),
+    priority: int(),
     startedAt: ts(),
     completedAt: ts(),
-    retryCount: int(),
-    isArchived: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,46 +155,25 @@ export const objGeoFeature = defineObject({
   apiName: "GeoFeature",
   displayName: "Geo Feature",
   pluralDisplayName: "Geo Features",
-  description: "A geographic feature record such as a point of interest, natural zone, or vertical zone extracted from map data sources.",
+  description: "A registered geographic feature or point-of-interest tracked within the maps ontology.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    featureType: str(),
-    displayName: str(),
+    featureName: str(),
     latitude: dbl(),
     longitude: dbl(),
     elevationMeters: dbl(),
-    sourceUri: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSatelliteScene = defineObject({
-  apiName: "SatelliteScene",
-  displayName: "Satellite Scene",
-  pluralDisplayName: "Satellite Scenes",
-  description: "A captured satellite imagery scene used as input for mesh generation and 3D map rendering.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sceneId: str(),
-    captureTimestamp: ts(),
-    resolutionMpp: dbl(),
-    cloudCoverPercent: dbl(),
-    isUsable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    featureType: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +183,24 @@ export const objMeshArtifact = defineObject({
   apiName: "MeshArtifact",
   displayName: "Mesh Artifact",
   pluralDisplayName: "Mesh Artifacts",
-  description: "A generated 3D mesh artifact produced from satellite scenes and geo features for maps3d rendering.",
+  description: "A generated 3D mesh artifact produced from geospatial data for rendering and analysis.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    meshFormat: str(),
+    artifactName: str(),
     vertexCount: int(),
-    triangleCount: int(),
-    boundingBoxDiagonal: dbl(),
+    faceCount: int(),
+    boundingVolumeDiagonal: dbl(),
     generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +210,52 @@ export const objRegionDefinition = defineObject({
   apiName: "RegionDefinition",
   displayName: "Region Definition",
   pluralDisplayName: "Region Definitions",
-  description: "A named geographic region used to scope collection jobs, coverage cycles, and layer coordination.",
+  description: "A defined geographic region used to scope collection jobs, mesh generation, and feature registration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    regionCode: str(),
     regionName: str(),
-    tier: str(),
+    areaSquareKm: dbl(),
     isActive: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    deactivatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSatelliteScene = defineObject({
+  apiName: "SatelliteScene",
+  displayName: "Satellite Scene",
+  pluralDisplayName: "Satellite Scenes",
+  description: "An ingested satellite imagery scene requiring validation before downstream processing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sceneId: str(),
+    captureTimestamp: ts(),
+    cloudCoverPercent: dbl(),
+    resolutionMeters: dbl(),
+    isValidated: bool(),
+    validatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,152 +265,201 @@ export const objSensorAlert = defineObject({
   apiName: "SensorAlert",
   displayName: "Sensor Alert",
   pluralDisplayName: "Sensor Alerts",
-  description: "An alert triggered by device sensors or vision results indicating anomalies in map data or coverage.",
+  description: "An alert raised by field sensors indicating anomalies or events requiring operator acknowledgment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    alertSeverity: str(),
-    alertMessage: str(),
-    triggeredAt: ts(),
+    alertType: str(),
+    severity: int(),
+    detectedAt: ts(),
     acknowledgedAt: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAcknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkJobProducesFeatures = defineLink({
-  apiName: "jobProducesFeatures",
+export const linkCollectionJobCoversRegion = defineLink({
+  apiName: "collectionJobCoversRegion",
   one: {
     object: objCollectionJob,
     metadata: {
-      apiName: "producedFeatures",
-      displayName: "producedFeatures",
-      pluralDisplayName: "producedFeatures",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGeoFeature,
-    metadata: {
-      apiName: "producingJob",
-      displayName: "producingJob",
-      pluralDisplayName: "producingJob",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFeatureBelongsToRegion = defineLink({
-  apiName: "featureBelongsToRegion",
-  one: {
-    object: objGeoFeature,
-    metadata: {
-      apiName: "regionFeatures",
-      displayName: "regionFeatures",
-      pluralDisplayName: "regionFeatures",
+      apiName: "regionDefinition",
+      displayName: "regionDefinition",
+      pluralDisplayName: "regionDefinition",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRegionDefinition,
     metadata: {
-      apiName: "featureRegions",
-      displayName: "featureRegions",
-      pluralDisplayName: "featureRegions",
+      apiName: "collectionJobs",
+      displayName: "collectionJobs",
+      pluralDisplayName: "collectionJobs",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneFeedsMesh = defineLink({
-  apiName: "sceneFeedsMesh",
+export const linkCollectionJobProducesMesh = defineLink({
+  apiName: "collectionJobProducesMesh",
   one: {
-    object: objSatelliteScene,
+    object: objCollectionJob,
     metadata: {
-      apiName: "derivedMeshes",
-      displayName: "derivedMeshes",
-      pluralDisplayName: "derivedMeshes",
+      apiName: "meshArtifact",
+      displayName: "meshArtifact",
+      pluralDisplayName: "meshArtifact",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMeshArtifact,
     metadata: {
-      apiName: "sourceScene",
-      displayName: "sourceScene",
-      pluralDisplayName: "sourceScene",
+      apiName: "collectionJobs",
+      displayName: "collectionJobs",
+      pluralDisplayName: "collectionJobs",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAlertTargetsFeature = defineLink({
-  apiName: "alertTargetsFeature",
+export const linkRegionContainsGeoFeature = defineLink({
+  apiName: "regionContainsGeoFeature",
   one: {
-    object: objSensorAlert,
+    object: objRegionDefinition,
     metadata: {
-      apiName: "targetedFeatures",
-      displayName: "targetedFeatures",
-      pluralDisplayName: "targetedFeatures",
+      apiName: "geoFeature",
+      displayName: "geoFeature",
+      pluralDisplayName: "geoFeature",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGeoFeature,
     metadata: {
-      apiName: "relatedAlerts",
-      displayName: "relatedAlerts",
-      pluralDisplayName: "relatedAlerts",
+      apiName: "regions",
+      displayName: "regions",
+      pluralDisplayName: "regions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegionContainsScene = defineLink({
-  apiName: "regionContainsScene",
+export const linkSatelliteSceneFeedsCollection = defineLink({
+  apiName: "satelliteSceneFeedsCollection",
   one: {
-    object: objRegionDefinition,
+    object: objSatelliteScene,
     metadata: {
-      apiName: "sceneRecords",
-      displayName: "sceneRecords",
-      pluralDisplayName: "sceneRecords",
+      apiName: "collectionJob",
+      displayName: "collectionJob",
+      pluralDisplayName: "collectionJob",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSatelliteScene,
+    object: objCollectionJob,
     metadata: {
-      apiName: "containingRegion",
-      displayName: "containingRegion",
-      pluralDisplayName: "containingRegion",
+      apiName: "satelliteScenes",
+      displayName: "satelliteScenes",
+      pluralDisplayName: "satelliteScenes",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkSensorAlertMonitorsRegion = defineLink({
+  apiName: "sensorAlertMonitorsRegion",
+  one: {
+    object: objSensorAlert,
+    metadata: {
+      apiName: "regionDefinition",
+      displayName: "regionDefinition",
+      pluralDisplayName: "regionDefinition",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRegionDefinition,
+    metadata: {
+      apiName: "sensorAlerts",
+      displayName: "sensorAlerts",
+      pluralDisplayName: "sensorAlerts",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiMapsStandaloneToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiMapsStandaloneGovernedRecords",
+      displayName: "itonamiMapsStandaloneGovernedRecords",
+      pluralDisplayName: "itonamiMapsStandaloneGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCollectionJob,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiMapsStandaloneToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiMapsStandaloneDomainItems",
+      displayName: "itonamiMapsStandaloneDomainItems",
+      pluralDisplayName: "itonamiMapsStandaloneDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCollectionJob,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionStartCollectionJob = defineCreateObjectAction({
   objectType: objCollectionJob,
   apiName: "start-collection-job",
   displayName: "Start Collection Job",
-  description: "Initiates a new collection job for a specified region and source, transitioning status to running.",
+  description: "Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jobName: reqStr(),
     status: reqStr(),
-    startedAt: reqTs(),
+    priority: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,32 +472,13 @@ export const actionRegisterGeoFeature = defineCreateObjectAction({
   objectType: objGeoFeature,
   apiName: "register-geo-feature",
   displayName: "Register Geo Feature",
-  description: "Registers a new geographic feature record with coordinates and source metadata into the ontology.",
+  description: "Registers a new geographic feature with coordinates and classification within a defined region.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    featureType: reqStr(),
-    displayName: reqStr(),
+    featureName: reqStr(),
     latitude: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateSatelliteScene = defineCreateObjectAction({
-  objectType: objSatelliteScene,
-  apiName: "validate-satellite-scene",
-  displayName: "Validate Satellite Scene",
-  description: "Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sceneId: reqStr(),
-    captureTimestamp: reqTs(),
-    resolutionMpp: reqDbl(),
+    longitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +491,32 @@ export const actionGenerateMeshArtifact = defineCreateObjectAction({
   objectType: objMeshArtifact,
   apiName: "generate-mesh-artifact",
   displayName: "Generate Mesh Artifact",
-  description: "Triggers 3D mesh generation from validated satellite scenes and associated geo features.",
+  description: "Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    meshFormat: reqStr(),
+    artifactName: reqStr(),
     vertexCount: reqInt(),
-    triangleCount: reqInt(),
+    faceCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateSatelliteScene = defineCreateObjectAction({
+  objectType: objSatelliteScene,
+  apiName: "validate-satellite-scene",
+  displayName: "Validate Satellite Scene",
+  description: "Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sceneId: reqStr(),
+    captureTimestamp: reqTs(),
+    cloudCoverPercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +529,13 @@ export const actionAcknowledgeSensorAlert = defineCreateObjectAction({
   objectType: objSensorAlert,
   apiName: "acknowledge-sensor-alert",
   displayName: "Acknowledge Sensor Alert",
-  description: "Marks a sensor alert as acknowledged and records the acknowledgment timestamp.",
+  description: "Marks a sensor alert as acknowledged by an operator, recording the acknowledgment timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    alertSeverity: reqStr(),
-    alertMessage: reqStr(),
-    triggeredAt: reqTs(),
+    alertType: reqStr(),
+    severity: reqInt(),
+    detectedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -440,13 +548,13 @@ export const actionDeactivateRegion = defineCreateObjectAction({
   objectType: objRegionDefinition,
   apiName: "deactivate-region",
   displayName: "Deactivate Region",
-  description: "Sets a region definition to inactive, preventing new collection jobs from targeting it.",
+  description: "Deactivates a region definition, halting further collection jobs and recording the deactivation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    regionCode: reqStr(),
     regionName: reqStr(),
-    tier: reqStr(),
+    areaSquareKm: reqDbl(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
