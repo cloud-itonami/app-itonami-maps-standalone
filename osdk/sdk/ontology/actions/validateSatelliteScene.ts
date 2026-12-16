@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateSatelliteScene {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     captureTimestamp: {
       displayName: 'CaptureTimestamp';
       multiplicity: false;
@@ -20,7 +26,7 @@ export namespace validateSatelliteScene {
     cloudCoverPercent: {
       displayName: 'CloudCoverPercent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     createdAt: {
@@ -53,16 +59,28 @@ export namespace validateSatelliteScene {
       nullable: false;
       type: 'string';
     };
-    isUsable: {
-      displayName: 'IsUsable';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    resolutionMpp: {
-      displayName: 'ResolutionMpp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionMeters: {
+      displayName: 'ResolutionMeters';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     sceneId: {
@@ -77,6 +95,12 @@ export namespace validateSatelliteScene {
       nullable: true;
       type: 'timestamp';
     };
+    validatedAt: {
+      displayName: 'ValidatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -86,12 +110,14 @@ export namespace validateSatelliteScene {
   };
 
   /**
-   * Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.
+   * Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly captureTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cloudCoverPercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly cloudCoverPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,13 +129,19 @@ export namespace validateSatelliteScene {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUsable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly resolutionMpp: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionMeters?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly sceneId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +149,7 @@ export namespace validateSatelliteScene {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.
+     * Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateSatelliteScene.Params,
@@ -132,29 +164,33 @@ export namespace validateSatelliteScene {
 }
 
 /**
- * Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.
+ * Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} captureTimestamp
- * @param {ActionParam.PrimitiveType<"double">} [cloudCoverPercent]
+ * @param {ActionParam.PrimitiveType<"double">} cloudCoverPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUsable]
- * @param {ActionParam.PrimitiveType<"double">} resolutionMpp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [resolutionMeters]
  * @param {ActionParam.PrimitiveType<"string">} sceneId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateSatelliteScene extends ActionDefinition<validateSatelliteScene.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateSatelliteScene';
-    description: 'Runs quality checks on a satellite scene and updates the isUsable flag based on cloud cover and resolution thresholds.';
+    description: 'Runs validation checks on an ingested satellite scene, updating the validated flag and recording the validation timestamp.';
     displayName: 'Validate Satellite Scene';
     modifiedEntities: {
       SatelliteScene: {

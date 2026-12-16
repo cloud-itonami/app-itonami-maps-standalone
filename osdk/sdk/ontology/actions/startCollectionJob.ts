@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startCollectionJob {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -47,28 +53,34 @@ export namespace startCollectionJob {
       nullable: false;
       type: 'string';
     };
-    isArchived: {
-      displayName: 'IsArchived';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     jobName: {
       displayName: 'JobName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    retryCount: {
-      displayName: 'RetryCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     status: {
@@ -92,9 +104,11 @@ export namespace startCollectionJob {
   };
 
   /**
-   * Initiates a new collection job for a specified region and source, transitioning status to running.
+   * Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -107,13 +121,15 @@ export namespace startCollectionJob {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly jobName: ActionParam.PrimitiveType<'string'>;
 
-    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly priority: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace startCollectionJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new collection job for a specified region and source, transitioning status to running.
+     * Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startCollectionJob.Params,
@@ -140,22 +156,24 @@ export namespace startCollectionJob {
 }
 
 /**
- * Initiates a new collection job for a specified region and source, transitioning status to running.
+ * Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
  * @param {ActionParam.PrimitiveType<"string">} jobName
- * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace startCollectionJob {
 export interface startCollectionJob extends ActionDefinition<startCollectionJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startCollectionJob';
-    description: 'Initiates a new collection job for a specified region and source, transitioning status to running.';
+    description: 'Initiates a new collection job for the specified region, setting status to running and recording the start timestamp.';
     displayName: 'Start Collection Job';
     modifiedEntities: {
       CollectionJob: {

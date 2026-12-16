@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateMeshArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundingBoxDiagonal: {
-      displayName: 'BoundingBoxDiagonal';
+    artifactName: {
+      displayName: 'ArtifactName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    boundingVolumeDiagonal: {
+      displayName: 'BoundingVolumeDiagonal';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,6 +53,12 @@ export namespace generateMeshArtifact {
       nullable: false;
       type: 'string';
     };
+    faceCount: {
+      displayName: 'FaceCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
@@ -53,17 +71,17 @@ export namespace generateMeshArtifact {
       nullable: false;
       type: 'string';
     };
-    meshFormat: {
-      displayName: 'MeshFormat';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    triangleCount: {
-      displayName: 'TriangleCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,14 @@ export namespace generateMeshArtifact {
   };
 
   /**
-   * Triggers 3D mesh generation from validated satellite scenes and associated geo features.
+   * Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.
    */
   export interface Params {
-    readonly boundingBoxDiagonal?: ActionParam.PrimitiveType<'double'> | null;
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly boundingVolumeDiagonal?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,13 +121,15 @@ export namespace generateMeshArtifact {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly faceCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly meshFormat: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triangleCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace generateMeshArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers 3D mesh generation from validated satellite scenes and associated geo features.
+     * Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateMeshArtifact.Params,
@@ -132,21 +156,24 @@ export namespace generateMeshArtifact {
 }
 
 /**
- * Triggers 3D mesh generation from validated satellite scenes and associated geo features.
+ * Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [boundingBoxDiagonal]
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"double">} [boundingVolumeDiagonal]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} faceCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} meshFormat
- * @param {ActionParam.PrimitiveType<"integer">} triangleCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} vertexCount
@@ -154,7 +181,7 @@ export namespace generateMeshArtifact {
 export interface generateMeshArtifact extends ActionDefinition<generateMeshArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateMeshArtifact';
-    description: 'Triggers 3D mesh generation from validated satellite scenes and associated geo features.';
+    description: 'Produces a 3D mesh artifact from collected geospatial data, computing vertex and face counts.';
     displayName: 'Generate Mesh Artifact';
     modifiedEntities: {
       MeshArtifact: {

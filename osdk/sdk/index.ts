@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CollectionJob,
   GeoFeature,
+  RepositoryAnchor,
   MeshArtifact,
+  SekaiShushuDomain,
   RegionDefinition,
   SatelliteScene,
   SensorAlert,

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SatelliteScene } from './SatelliteScene.js';
+import type { CollectionJob } from './CollectionJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace MeshArtifact {
   export type PropertyKeys =
-    | 'boundingBoxDiagonal'
+    | 'artifactName'
+    | 'boundingVolumeDiagonal'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'faceCount'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'meshFormat'
-    | 'triangleCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vertexCount';
 
   export interface Links {
-    readonly sourceScene: $SingleLinkAccessor<SatelliteScene>;
+    readonly collectionJobs: $SingleLinkAccessor<CollectionJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundingBoxDiagonal'
+     *   display name: 'ArtifactName'
      */
-    readonly boundingBoxDiagonal: $PropType['double'] | undefined;
+    readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BoundingVolumeDiagonal'
+     */
+    readonly boundingVolumeDiagonal: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +83,12 @@ export namespace MeshArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'FaceCount'
+     */
+    readonly faceCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
@@ -80,15 +101,15 @@ export namespace MeshArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'MeshFormat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meshFormat: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriangleCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly triangleCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MeshArtifact extends $ObjectTypeDefinition {
     strictProps: MeshArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshArtifact';
-    description: 'A generated 3D mesh artifact produced from satellite scenes and geo features for maps3d rendering.';
+    description: 'A generated 3D mesh artifact produced from geospatial data for rendering and analysis.';
     displayName: 'Mesh Artifact';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface MeshArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceScene: $ObjectMetadata.Link<SatelliteScene, false>;
+      collectionJobs: $ObjectMetadata.Link<CollectionJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface MeshArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundingBoxDiagonal'
+       *   display name: 'ArtifactName'
        */
-      boundingBoxDiagonal: $PropertyDef<'double', 'nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BoundingVolumeDiagonal'
+       */
+      boundingVolumeDiagonal: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +224,12 @@ export interface MeshArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FaceCount'
+       */
+      faceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -203,15 +242,15 @@ export interface MeshArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeshFormat'
+       *   display name: 'OntologyVerificationState'
        */
-      meshFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriangleCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      triangleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

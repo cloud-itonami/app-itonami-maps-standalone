@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeshArtifact } from './MeshArtifact.js';
-import type { RegionDefinition } from './RegionDefinition.js';
+import type { CollectionJob } from './CollectionJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace SatelliteScene {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'captureTimestamp'
     | 'cloudCoverPercent'
     | 'createdAt'
@@ -25,18 +25,26 @@ export namespace SatelliteScene {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUsable'
-    | 'resolutionMpp'
+    | 'isValidated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionMeters'
     | 'sceneId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingRegion: $SingleLinkAccessor<RegionDefinition>;
-    readonly derivedMeshes: MeshArtifact.ObjectSet;
+    readonly collectionJob: CollectionJob.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +90,27 @@ export namespace SatelliteScene {
     /**
      *   property status: active
      *
-     *   display name: 'IsUsable'
+     *   display name: 'IsValidated'
      */
-    readonly isUsable: $PropType['boolean'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionMpp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolutionMpp: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionMeters'
+     */
+    readonly resolutionMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -103,6 +123,12 @@ export namespace SatelliteScene {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface SatelliteScene extends $ObjectTypeDefinition {
     strictProps: SatelliteScene.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SatelliteScene';
-    description: 'A captured satellite imagery scene used as input for mesh generation and 3D map rendering.';
+    description: 'An ingested satellite imagery scene requiring validation before downstream processing.';
     displayName: 'Satellite Scene';
     icon: {
       type: 'blueprint';
@@ -148,19 +174,24 @@ export interface SatelliteScene extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingRegion: $ObjectMetadata.Link<RegionDefinition, false>;
-      derivedMeshes: $ObjectMetadata.Link<MeshArtifact, true>;
+      collectionJob: $ObjectMetadata.Link<CollectionJob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +237,27 @@ export interface SatelliteScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUsable'
+       *   display name: 'IsValidated'
        */
-      isUsable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionMpp'
+       *   display name: 'OntologyVerificationState'
        */
-      resolutionMpp: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionMeters'
+       */
+      resolutionMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,6 +270,12 @@ export interface SatelliteScene extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

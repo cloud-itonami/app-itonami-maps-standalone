@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GeoFeature } from './GeoFeature.js';
+import type { RegionDefinition } from './RegionDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace SensorAlert {
   export type PropertyKeys =
     | 'acknowledgedAt'
-    | 'alertMessage'
-    | 'alertSeverity'
+    | 'alertType'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'triggeredAt'
+    | 'isAcknowledged'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetedFeatures: GeoFeature.ObjectSet;
+    readonly regionDefinition: RegionDefinition.ObjectSet;
   }
 
   export interface Props {
@@ -44,21 +47,27 @@ export namespace SensorAlert {
     /**
      *   property status: active
      *
-     *   display name: 'AlertMessage'
+     *   display name: 'AlertType'
      */
-    readonly alertMessage: $PropType['string'] | undefined;
+    readonly alertType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AlertSeverity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alertSeverity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace SensorAlert {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly triggeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SensorAlert extends $ObjectTypeDefinition {
     strictProps: SensorAlert.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SensorAlert';
-    description: 'An alert triggered by device sensors or vision results indicating anomalies in map data or coverage.';
+    description: 'An alert raised by field sensors indicating anomalies or events requiring operator acknowledgment.';
     displayName: 'Sensor Alert';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SensorAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetedFeatures: $ObjectMetadata.Link<GeoFeature, true>;
+      regionDefinition: $ObjectMetadata.Link<RegionDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,21 +188,27 @@ export interface SensorAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlertMessage'
+       *   display name: 'AlertType'
        */
-      alertMessage: $PropertyDef<'string', 'nullable', 'single'>;
+      alertType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AlertSeverity'
+       *   display name: 'CanonicalTargetId'
        */
-      alertSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface SensorAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsAcknowledged'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      triggeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
