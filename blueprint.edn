@@ -1,0 +1,9 @@
+{:itonami.blueprint/id "maps"
+ :itonami.blueprint/name "maps — spatial records, lexicons and methods"
+ ;; ISIC Rev.5 6390: the code exists in the structure table in
+ ;; cloud-itonami/app-itonami-org-un-isic (data/rev5/classes.json). Chosen from README.md,
+ ;; data/lex and data/ontology/spatial.edn.
+ :itonami.blueprint/isic-rev5 "6390"
+ :itonami.blueprint/domain :geo/spatial-records
+ ;; Code and tests exist. No deployment is recorded in this repository, so there is no :endpoint.
+ :itonami.blueprint/maturity :partial}
